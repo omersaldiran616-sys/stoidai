@@ -640,257 +640,262 @@
 
     <script>
         window.addEventListener('load', () => {
-            lucide.createIcons();
+            try {
+                lucide.createIcons();
 
-            const mobileMenuButton = document.getElementById('mobile-menu-button');
-            const mobileMenu = document.getElementById('mobile-menu');
-            mobileMenuButton.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-            document.querySelectorAll('#mobile-menu a').forEach(link => link.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+                const mobileMenuButton = document.getElementById('mobile-menu-button');
+                const mobileMenu = document.getElementById('mobile-menu');
+                mobileMenuButton.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+                document.querySelectorAll('#mobile-menu a').forEach(link => link.addEventListener('click', () => mobileMenu.classList.add('hidden')));
 
-            // Card Hover Glow Logic
-            document.querySelectorAll('.interactive-card').forEach(card => {
-                card.addEventListener('mousemove', e => {
-                    const rect = card.getBoundingClientRect();
-                    const x = e.clientX - rect.left;
-                    const y = e.clientY - rect.top;
-                    card.style.setProperty('--mouse-x', `${x}px`);
-                    card.style.setProperty('--mouse-y', `${y}px`);
-                });
-            });
-
-             // Scramble/Decode Text Animation
-            const animatedHeadlines = document.querySelectorAll('.animated-headline');
-            const headlineObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        const el = entry.target;
-                        const chars = '!<>-_\\/[]{}—=+*^?#________';
-                        const originalText = el.textContent.trim();
-                        el.setAttribute('data-original-text', originalText);
-                        let frame = 0;
-                        const frameRate = 2; 
-                        let animationFrameId;
-
-                        const scramble = () => {
-                            let newText = '';
-                            for (let i = 0; i < originalText.length; i++) {
-                                const progress = i / originalText.length;
-                                if (frame / (frameRate * 15) > progress || originalText[i] === ' ') {
-                                    newText += originalText[i];
-                                } else {
-                                    newText += chars[Math.floor(Math.random() * chars.length)];
-                                }
-                            }
-                            el.textContent = newText;
-                            frame++;
-                            if (newText !== originalText) {
-                                animationFrameId = requestAnimationFrame(scramble);
-                            }
-                        };
-                        
-                        scramble();
-                        headlineObserver.unobserve(el);
-                    }
-                });
-            }, { threshold: 0.5 });
-            animatedHeadlines.forEach(h => headlineObserver.observe(h));
-
-
-            // Enhanced Number Counter Animation
-            const statNumbers = document.querySelectorAll('.stat-number');
-            const numberObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        const numElement = entry.target;
-                        const goal = parseInt(numElement.dataset.goal);
-                        const originalText = numElement.textContent;
-                        const prefix = originalText.match(/^[^\d]*/)[0];
-                        const suffix = originalText.match(/[^\d]*$/)[0];
-                        
-                        let current = 0;
-                        const duration = 1500;
-                        const frameRate = 60;
-                        const totalFrames = duration / (1000 / frameRate);
-                        const increment = goal / totalFrames;
-
-                        const updateNumber = () => {
-                            current += increment;
-                            if (current >= goal) {
-                                numElement.textContent = `${prefix}${goal}${suffix}`;
-                                return;
-                            }
-                            numElement.textContent = `${prefix}${Math.ceil(current)}${suffix}`;
-                            requestAnimationFrame(updateNumber);
-                        };
-                        requestAnimationFrame(updateNumber);
-                        
-                        numberObserver.unobserve(numElement);
-                    }
-                });
-            }, { threshold: 0.8 });
-            statNumbers.forEach(num => numberObserver.observe(num));
-
-
-            // Intersection Observer for general animations
-            const revealElements = document.querySelectorAll('.reveal');
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, {
-                threshold: 0.1
-            });
-
-            revealElements.forEach(el => {
-                observer.observe(el);
-            });
-            
-            // Tabs logic
-            const tabsContainer = document.getElementById('tabs-container');
-            if(tabsContainer) {
-                const tabButtons = tabsContainer.querySelectorAll('.tab-button');
-                const tabContents = document.querySelectorAll('.tab-content');
-
-                tabButtons.forEach(button => {
-                    button.addEventListener('click', () => {
-                        tabButtons.forEach(btn => btn.classList.remove('active'));
-                        button.classList.add('active');
-
-                        tabContents.forEach(content => {
-                            if (content.id === button.dataset.target) {
-                                content.classList.add('active');
-                            } else {
-                                content.classList.remove('active');
-                            }
-                        });
+                // Card Hover Glow Logic
+                document.querySelectorAll('.interactive-card').forEach(card => {
+                    card.addEventListener('mousemove', e => {
+                        const rect = card.getBoundingClientRect();
+                        const x = e.clientX - rect.left;
+                        const y = e.clientY - rect.top;
+                        card.style.setProperty('--mouse-x', `${x}px`);
+                        card.style.setProperty('--mouse-y', `${y}px`);
                     });
                 });
-            }
 
-            // FAQ Accordion Logic
-            const faqQuestions = document.querySelectorAll('.faq-question');
-            faqQuestions.forEach(question => {
-                question.addEventListener('click', () => {
-                    const answer = question.nextElementSibling;
-                    question.classList.toggle('open');
-                    answer.classList.toggle('open');
+                 // Scramble/Decode Text Animation
+                const animatedHeadlines = document.querySelectorAll('.animated-headline');
+                const headlineObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const el = entry.target;
+                            const chars = '!<>-_\\/[]{}—=+*^?#________';
+                            const originalText = el.textContent.trim();
+                            el.setAttribute('data-original-text', originalText);
+                            let frame = 0;
+                            const frameRate = 2; 
+                            let animationFrameId;
+
+                            const scramble = () => {
+                                let newText = '';
+                                for (let i = 0; i < originalText.length; i++) {
+                                    const progress = i / originalText.length;
+                                    if (frame / (frameRate * 15) > progress || originalText[i] === ' ') {
+                                        newText += originalText[i];
+                                    } else {
+                                        newText += chars[Math.floor(Math.random() * chars.length)];
+                                    }
+                                }
+                                el.textContent = newText;
+                                frame++;
+                                if (newText !== originalText) {
+                                    animationFrameId = requestAnimationFrame(scramble);
+                                }
+                            };
+                            
+                            scramble();
+                            headlineObserver.unobserve(el);
+                        }
+                    });
+                }, { threshold: 0.5 });
+                animatedHeadlines.forEach(h => headlineObserver.observe(h));
+
+
+                // Enhanced Number Counter Animation
+                const statNumbers = document.querySelectorAll('.stat-number');
+                const numberObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const numElement = entry.target;
+                            const goal = parseInt(numElement.dataset.goal);
+                            const originalText = numElement.textContent;
+                            const prefix = originalText.match(/^[^\d]*/)[0];
+                            const suffix = originalText.match(/[^\d]*$/)[0];
+                            
+                            let current = 0;
+                            const duration = 1500;
+                            const frameRate = 60;
+                            const totalFrames = duration / (1000 / frameRate);
+                            const increment = goal / totalFrames;
+
+                            const updateNumber = () => {
+                                current += increment;
+                                if (current >= goal) {
+                                    numElement.textContent = `${prefix}${goal}${suffix}`;
+                                    return;
+                                }
+                                numElement.textContent = `${prefix}${Math.ceil(current)}${suffix}`;
+                                requestAnimationFrame(updateNumber);
+                            };
+                            requestAnimationFrame(updateNumber);
+                            
+                            numberObserver.unobserve(numElement);
+                        }
+                    });
+                }, { threshold: 0.8 });
+                statNumbers.forEach(num => numberObserver.observe(num));
+
+
+                // Intersection Observer for general animations
+                const revealElements = document.querySelectorAll('.reveal');
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, {
+                    threshold: 0.1
                 });
-            });
 
-            // Process Section Animation
-            const processGrid = document.querySelector('.process-grid');
-            const processObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                        processObserver.unobserve(entry.target);
-                    }
+                revealElements.forEach(el => {
+                    observer.observe(el);
                 });
-            }, { threshold: 0.5 });
-
-            if (processGrid) {
-                processObserver.observe(processGrid);
-            }
-
-            // Particle Canvas Logic
-            const canvas = document.getElementById('particle-canvas');
-            if (canvas) {
-                const ctx = canvas.getContext('2d');
-                let particles = [];
-                let mouse = { x: null, y: null };
-
-                const setCanvasSize = () => {
-                    canvas.width = canvas.offsetWidth;
-                    canvas.height = canvas.offsetHeight;
-                };
-                setCanvasSize();
-                window.addEventListener('resize', setCanvasSize);
                 
-                canvas.parentElement.addEventListener('mousemove', (e) => {
-                    const rect = canvas.getBoundingClientRect();
-                    mouse.x = e.clientX - rect.left;
-                    mouse.y = e.clientY - rect.top;
-                });
-                
-                canvas.parentElement.addEventListener('mouseleave', () => {
-                    mouse.x = null;
-                    mouse.y = null;
+                // Tabs logic
+                const tabsContainer = document.getElementById('tabs-container');
+                if(tabsContainer) {
+                    const tabButtons = tabsContainer.querySelectorAll('.tab-button');
+                    const tabContents = document.querySelectorAll('.tab-content');
+
+                    tabButtons.forEach(button => {
+                        button.addEventListener('click', () => {
+                            tabButtons.forEach(btn => btn.classList.remove('active'));
+                            button.classList.add('active');
+
+                            tabContents.forEach(content => {
+                                if (content.id === button.dataset.target) {
+                                    content.classList.add('active');
+                                } else {
+                                    content.classList.remove('active');
+                                }
+                            });
+                        });
+                    });
+                }
+
+                // FAQ Accordion Logic
+                const faqQuestions = document.querySelectorAll('.faq-question');
+                faqQuestions.forEach(question => {
+                    question.addEventListener('click', () => {
+                        const answer = question.nextElementSibling;
+                        question.classList.toggle('open');
+                        answer.classList.toggle('open');
+                    });
                 });
 
-                class Particle {
-                    constructor(x, y) {
-                        this.x = x;
-                        this.y = y;
-                        this.size = Math.random() * 2 + 1;
-                        this.baseX = this.x;
-                        this.baseY = this.y;
-                        this.density = (Math.random() * 30) + 1;
-                        this.color = 'rgba(255,255,255,0.8)';
-                    }
-                    draw() {
-                        ctx.fillStyle = this.color;
-                        ctx.beginPath();
-                        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                        ctx.closePath();
-                        ctx.fill();
-                    }
-                    update() {
-                        let dx = mouse.x - this.x;
-                        let dy = mouse.y - this.y;
-                        let distance = Math.sqrt(dx * dx + dy * dy);
-                        let forceDirectionX = dx / distance;
-                        let forceDirectionY = dy / distance;
-                        let maxDistance = 100;
-                        let force = (maxDistance - distance) / maxDistance;
-                        let directionX = (forceDirectionX * force * this.density);
-                        let directionY = (forceDirectionY * force * this.density);
-                        
-                        if (distance < maxDistance && mouse.x !== null) {
-                            this.x -= directionX;
-                            this.y -= directionY;
-                        } else {
-                            if (this.x !== this.baseX) {
-                                let dx = this.x - this.baseX;
-                                this.x -= dx / 10;
-                            }
-                            if (this.y !== this.baseY) {
-                                let dy = this.y - this.baseY;
-                                this.y -= dy / 10;
+                // Process Section Animation
+                const processGrid = document.querySelector('.process-grid');
+                const processObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            processObserver.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.5 });
+
+                if (processGrid) {
+                    processObserver.observe(processGrid);
+                }
+
+                // Particle Canvas Logic
+                const canvas = document.getElementById('particle-canvas');
+                if (canvas) {
+                    const ctx = canvas.getContext('2d');
+                    let particles = [];
+                    let mouse = { x: null, y: null };
+
+                    const setCanvasSize = () => {
+                        canvas.width = canvas.offsetWidth;
+                        canvas.height = canvas.offsetHeight;
+                    };
+                    setCanvasSize();
+                    window.addEventListener('resize', setCanvasSize);
+                    
+                    canvas.parentElement.addEventListener('mousemove', (e) => {
+                        const rect = canvas.getBoundingClientRect();
+                        mouse.x = e.clientX - rect.left;
+                        mouse.y = e.clientY - rect.top;
+                    });
+                    
+                    canvas.parentElement.addEventListener('mouseleave', () => {
+                        mouse.x = null;
+                        mouse.y = null;
+                    });
+
+                    class Particle {
+                        constructor(x, y) {
+                            this.x = x;
+                            this.y = y;
+                            this.size = Math.random() * 2 + 1;
+                            this.baseX = this.x;
+                            this.baseY = this.y;
+                            this.density = (Math.random() * 30) + 1;
+                            this.color = 'rgba(255,255,255,0.8)';
+                        }
+                        draw() {
+                            ctx.fillStyle = this.color;
+                            ctx.beginPath();
+                            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                            ctx.closePath();
+                            ctx.fill();
+                        }
+                        update() {
+                            let dx = mouse.x - this.x;
+                            let dy = mouse.y - this.y;
+                            let distance = Math.sqrt(dx * dx + dy * dy);
+                            let forceDirectionX = dx / distance;
+                            let forceDirectionY = dy / distance;
+                            let maxDistance = 100;
+                            let force = (maxDistance - distance) / maxDistance;
+                            let directionX = (forceDirectionX * force * this.density);
+                            let directionY = (forceDirectionY * force * this.density);
+                            
+                            if (distance < maxDistance && mouse.x !== null) {
+                                this.x -= directionX;
+                                this.y -= directionY;
+                            } else {
+                                if (this.x !== this.baseX) {
+                                    let dx = this.x - this.baseX;
+                                    this.x -= dx / 10;
+                                }
+                                if (this.y !== this.baseY) {
+                                    let dy = this.y - this.baseY;
+                                    this.y -= dy / 10;
+                                }
                             }
                         }
                     }
-                }
 
-                function init() {
-                    particles = [];
-                    for (let i = 0; i < 100; i++) {
-                        let x = Math.random() * canvas.width;
-                        let y = Math.random() * canvas.height;
-                        particles.push(new Particle(x, y));
+                    function init() {
+                        particles = [];
+                        for (let i = 0; i < 100; i++) {
+                            let x = Math.random() * canvas.width;
+                            let y = Math.random() * canvas.height;
+                            particles.push(new Particle(x, y));
+                        }
                     }
-                }
 
-                function animate() {
-                    ctx.clearRect(0, 0, canvas.width, canvas.height);
-                    for (let i = 0; i < particles.length; i++) {
-                        particles[i].update();
-                        particles[i].draw();
+                    function animate() {
+                        ctx.clearRect(0, 0, canvas.width, canvas.height);
+                        for (let i = 0; i < particles.length; i++) {
+                            particles[i].update();
+                            particles[i].draw();
+                        }
+                        requestAnimationFrame(animate);
                     }
-                    requestAnimationFrame(animate);
+                    
+                    init();
+                    animate();
                 }
-                
-                init();
-                animate();
+            } catch (error) {
+                console.error("Web sitesi başlatılırken bir hata oluştu:", error);
+                // Hata mesajını kullanıcıya göstermek için bir element oluşturabilirsiniz.
+                const errorDiv = document.createElement('div');
+                errorDiv.style.cssText = 'position:fixed;top:10px;left:10px;padding:10px;background:red;color:white;z-index:9999;';
+                errorDiv.innerText = 'Bir hata oluştu. Lütfen konsolu kontrol edin.';
+                document.body.appendChild(errorDiv);
             }
         });
     </script>
 </body>
 </html>
-
-
-
-
 
