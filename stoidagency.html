@@ -164,6 +164,18 @@
             transform: rotate(180deg);
         }
 
+        /* New Word-by-Word Animation */
+        .animated-headline-words span {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s cubic-bezier(0.19, 1, 0.22, 1), transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+        .animated-headline-words.visible span {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
         /* New Process Section Styles */
         .process-grid {
             display: grid;
@@ -228,8 +240,8 @@
         <!-- Hero Section -->
         <section class="hero-bg relative min-h-screen flex flex-col items-center justify-center text-center px-6">
             <div class="container mx-auto z-10">
-                <h1 class="animated-headline text-4xl md:text-7xl font-black leading-tight mb-6">
-                    Müşteri Etkileşiminde Devrim Yaratın
+                <h1 class="animated-headline-words text-4xl md:text-7xl font-black leading-tight mb-6">
+                    <span>Müşteri</span> <span>Etkileşiminde</span> <span>Devrim</span> <span>Yaratın</span>
                 </h1>
                 <p class="max-w-2xl mx-auto text-lg md:text-xl text-zinc-400 mb-12 reveal delay-100">
                     7/24 çalışan akıllı otomasyonlarla operasyonel maliyetlerinizi düşürün, satışlarınızı artırın ve markanıza kesintisiz bir büyüme sağlayın.
@@ -275,7 +287,9 @@
                     <div class="space-y-8">
                         <div class="reveal">
                             <p class="font-semibold text-zinc-400 mb-2">Stratejik Bakış</p>
-                            <h2 class="animated-headline text-4xl md:text-5xl font-bold">Neden Yapay Zeka?</h2>
+                            <h2 class="animated-headline-words text-4xl md:text-5xl font-bold">
+                                <span>Neden</span> <span>Yapay</span> <span>Zeka?</span>
+                            </h2>
                             <p class="text-zinc-400 mt-4 text-lg">Yapay zeka kullanmayan işletmeler hızla geride kalıyor. Rekabet avantajı kazanmak için hız, verimlilik ve düşük maliyet vazgeçilmezdir.</p>
                         </div>
                         <div class="interactive-card p-8 rounded-2xl reveal delay-100">
@@ -305,7 +319,9 @@
         <section id="hizmetler" class="py-16 md:py-24 bg-transparent">
             <div class="container mx-auto px-6">
                 <div class="text-center mb-12 md:mb-16 reveal">
-                    <h2 class="animated-headline text-4xl md:text-5xl font-bold">Hizmetlerimiz</h2>
+                    <h2 class="animated-headline-words text-4xl md:text-5xl font-bold">
+                        <span>Hizmetlerimiz</span>
+                    </h2>
                 </div>
                 <div class="bg-[#1C1C1C] p-2 rounded-xl max-w-3xl mx-auto mb-12 reveal">
                     <div id="tabs-container" class="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -404,7 +420,9 @@
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                     <div class="reveal">
                         <p class="font-semibold text-zinc-400 mb-2">Sektörel İstatistikler</p>
-                        <h2 class="animated-headline text-4xl md:text-5xl font-bold">İşletmelerin Acı Noktaları</h2>
+                        <h2 class="animated-headline-words text-4xl md:text-5xl font-bold">
+                            <span>İşletmelerin</span> <span>Acı</span> <span>Noktaları</span>
+                        </h2>
                         <p class="text-zinc-400 mt-4 text-lg mb-8">İşletme sahipleri değerli zamanlarının büyük bir kısmını tekrarlayan ve otomatize edilebilir görevlere harcıyor.</p>
                         <ul class="space-y-4 text-lg">
                             <li class="reveal delay-100"><strong>%40 zaman:</strong> Raporlama ve veri analizi</li>
@@ -426,7 +444,9 @@
             <div class="container mx-auto px-6 text-center">
                 <div class="reveal mb-12 md:mb-16">
                     <p class="font-semibold text-zinc-400 mb-2">Değer Teklifimiz</p>
-                    <h2 class="animated-headline text-4xl md:text-5xl font-bold">Yatırımınızın Geri Dönüşü (ROI)</h2>
+                    <h2 class="animated-headline-words text-4xl md:text-5xl font-bold">
+                        <span>Yatırımınızın</span> <span>Geri</span> <span>Dönüşü</span> <span>(ROI)</span>
+                    </h2>
                     <p class="text-zinc-400 mt-4 text-lg max-w-2xl mx-auto">Yapay zeka çözümlerimize yapılan yatırımın işletmenize somut getirisini görün.</p>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -460,7 +480,9 @@
         <section id="testimonials" class="py-16 md:py-24 bg-transparent">
             <div class="container mx-auto px-6">
                 <div class="text-center mb-12 md:mb-16 reveal">
-                    <h2 class="animated-headline text-4xl md:text-5xl font-bold">Markalar Bizimle Büyüyor</h2>
+                    <h2 class="animated-headline-words text-4xl md:text-5xl font-bold">
+                        <span>Markalar</span> <span>Bizimle</span> <span>Büyüyor</span>
+                    </h2>
                     <p class="text-zinc-400 mt-4 text-lg max-w-2xl mx-auto">Müşterilerimizin başarı hikayeleri, en büyük gurur kaynağımız.</p>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -502,7 +524,9 @@
         <section id="surec" class="py-16 md:py-24 bg-transparent">
             <div class="container mx-auto px-6 text-center">
                 <div class="mb-12 md:mb-16 reveal">
-                    <h2 class="animated-headline text-4xl md:text-5xl font-bold">3 Adımda Dönüşüm Süreci</h2>
+                    <h2 class="animated-headline-words text-4xl md:text-5xl font-bold">
+                        <span>3</span> <span>Adımda</span> <span>Dönüşüm</span> <span>Süreci</span>
+                    </h2>
                     <p class="text-zinc-400 mt-4 text-lg max-w-2xl mx-auto">Süreci sizin için basit ve şeffaf hale getiriyoruz.</p>
                 </div>
                 <div class="process-grid">
@@ -539,7 +563,9 @@
         <section id="fiyatlandirma" class="py-16 md:py-24 bg-transparent">
             <div class="container mx-auto px-6">
                 <div class="text-center mb-12 md:mb-16 reveal">
-                    <h2 class="animated-headline text-4xl md:text-5xl font-bold">Size Özel Strateji ve Fiyatlandırma</h2>
+                    <h2 class="animated-headline-words text-4xl md:text-5xl font-bold">
+                        <span>Size</span> <span>Özel</span> <span>Strateji</span> <span>ve</span> <span>Fiyatlandırma</span>
+                    </h2>
                     <p class="text-zinc-400 mt-4 text-lg max-w-3xl mx-auto">Her markanın ihtiyacı farklıdır. Standart paketler yerine, hedeflerinize özel olarak tasarlanmış, esnek ve ölçeklenebilir çözümler sunuyoruz.</p>
                 </div>
                 <div class="max-w-3xl mx-auto interactive-card p-8 md:p-12 rounded-2xl reveal delay-100">
@@ -566,7 +592,9 @@
         <section id="faq" class="py-16 md:py-24 bg-transparent">
             <div class="container mx-auto px-6">
                 <div class="text-center mb-12 md:mb-16 reveal">
-                    <h2 class="animated-headline text-4xl md:text-5xl font-bold">Sıkça Sorulan Sorular</h2>
+                    <h2 class="animated-headline-words text-4xl md:text-5xl font-bold">
+                        <span>Sıkça</span> <span>Sorulan</span> <span>Sorular</span>
+                    </h2>
                     <p class="text-zinc-400 mt-4 text-lg max-w-2xl mx-auto">Aklınızdaki soruların cevapları burada.</p>
                 </div>
                 <div class="max-w-3xl mx-auto space-y-4">
@@ -604,7 +632,9 @@
         <!-- Contact Section -->
         <section id="iletisim" class="py-16 md:py-24 bg-transparent">
             <div class="container mx-auto px-6 text-center reveal">
-                 <h2 class="animated-headline text-4xl md:text-5xl font-bold">Beraber İşletmenizi Büyütelim!</h2>
+                 <h2 class="animated-headline-words text-4xl md:text-5xl font-bold">
+                    <span>Beraber</span> <span>İşletmenizi</span> <span>Büyütelim!</span>
+                </h2>
                  <p class="text-zinc-400 mt-4 text-lg max-w-2xl mx-auto">Yapay zeka ve otomasyon, günümüz rekabetçi pazarında bir zorunluktur. Bu dönüşüm yolculuğunda sizin stratejik ortağınız olmaya hazırız.</p>
                  <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
                     <a href="https://www.instagram.com/stoid.ai/" target="_blank" class="w-full sm:w-auto flex items-center justify-center gap-x-3 bg-white text-black font-bold px-8 py-4 rounded-lg cta-button text-lg">
@@ -659,37 +689,17 @@
                     });
                 });
 
-                 // Scramble/Decode Text Animation
-                const animatedHeadlines = document.querySelectorAll('.animated-headline');
+                 // NEW Word-by-Word Text Animation
+                const animatedHeadlines = document.querySelectorAll('.animated-headline-words');
                 const headlineObserver = new IntersectionObserver((entries) => {
                     entries.forEach(entry => {
                         if (entry.isIntersecting) {
                             const el = entry.target;
-                            const chars = '!<>-_\\/[]{}—=+*^?#________';
-                            const originalText = el.textContent.trim();
-                            el.setAttribute('data-original-text', originalText);
-                            let frame = 0;
-                            const frameRate = 2; 
-                            let animationFrameId;
-
-                            const scramble = () => {
-                                let newText = '';
-                                for (let i = 0; i < originalText.length; i++) {
-                                    const progress = i / originalText.length;
-                                    if (frame / (frameRate * 15) > progress || originalText[i] === ' ') {
-                                        newText += originalText[i];
-                                    } else {
-                                        newText += chars[Math.floor(Math.random() * chars.length)];
-                                    }
-                                }
-                                el.textContent = newText;
-                                frame++;
-                                if (newText !== originalText) {
-                                    animationFrameId = requestAnimationFrame(scramble);
-                                }
-                            };
-                            
-                            scramble();
+                            el.classList.add('visible');
+                            const spans = el.querySelectorAll('span');
+                            spans.forEach((span, index) => {
+                                span.style.transitionDelay = `${index * 0.05}s`;
+                            });
                             headlineObserver.unobserve(el);
                         }
                     });
@@ -898,4 +908,5 @@
     </script>
 </body>
 </html>
+
 
